@@ -1,1 +1,1 @@
-# reric-itern
+# relic-intern
