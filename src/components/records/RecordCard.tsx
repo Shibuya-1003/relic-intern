@@ -4,6 +4,7 @@ import type { CareerRecord } from '../../types/career';
 import { CATEGORY_CONFIG } from '../../lib/categories';
 import { durationLabel, formatPeriod, formatYM } from '../../lib/date';
 import { CategoryBadge, CategoryIcon } from '../ui/CategoryBadge';
+import { RatingDisplay } from '../ui/Rating';
 
 interface Props {
   record: CareerRecord;
@@ -72,6 +73,13 @@ export function RecordCard({ record, onDelete }: Props) {
       </div>
 
       {record.description && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-500">{record.description}</p>}
+
+      {(record.difficulty || record.joy) && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {record.difficulty && <RatingDisplay kind="difficulty" value={record.difficulty} compact />}
+          {record.joy && <RatingDisplay kind="joy" value={record.joy} compact />}
+        </div>
+      )}
 
       {(record.tags.length > 0 || record.show_on_resume) && (
         <div className="mt-3 flex flex-wrap items-center gap-1.5">

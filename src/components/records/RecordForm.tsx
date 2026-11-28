@@ -6,6 +6,7 @@ import { validateRecord, type FieldErrors } from '../../lib/validation';
 import { YearMonthSelect } from '../ui/YearMonthSelect';
 import { TagInput } from '../ui/TagInput';
 import { Button } from '../ui/Button';
+import { RatingInput } from '../ui/Rating';
 
 interface Props {
   initial: CareerRecordInput;
@@ -61,6 +62,8 @@ export function RecordForm({ initial, submitLabel, onSubmit, onCancel }: Props) 
       end_date: category === 'qualification' ? null : values.end_date,
       description: values.description,
       tags: values.tags,
+      difficulty: CATEGORY_CONFIG[category].fields.ratings ? values.difficulty : null,
+      joy: CATEGORY_CONFIG[category].fields.ratings ? values.joy : null,
     });
     setErrors({});
   };
@@ -83,6 +86,8 @@ export function RecordForm({ initial, submitLabel, onSubmit, onCancel }: Props) 
         status: f.status ? values.status : null,
         employment_type: f.employmentType ? values.employment_type : null,
         score: f.score ? values.score?.trim() || null : null,
+        difficulty: f.ratings ? values.difficulty : null,
+        joy: f.ratings ? values.joy : null,
         is_current: f.current ? values.is_current : false,
       };
       await onSubmit(cleaned);
@@ -263,6 +268,19 @@ export function RecordForm({ initial, submitLabel, onSubmit, onCancel }: Props) 
             onChange={(e) => set('description', e.target.value)}
           />
         </Field>
+        {f.ratings && (
+          <div className="grid gap-5 rounded-xl border border-slate-200 p-4 sm:grid-cols-2">
+            <p className="text-xs text-slate-500 sm:col-span-2">
+              そのときの気持ちを残しておくと、あとでふりかえるときや面接で「大変だったこと・やりがい」を話すときに役立ちます（1:低い〜5:高い）
+            </p>
+            <Field label="苦労度" htmlFor="field-difficulty" optional>
+              <RatingInput id="field-difficulty" kind="difficulty" value={values.difficulty} onChange={(v) => set('difficulty', v)} />
+            </Field>
+            <Field label="うれしかった度" htmlFor="field-joy" optional>
+              <RatingInput id="field-joy" kind="joy" value={values.joy} onChange={(v) => set('joy', v)} />
+            </Field>
+          </div>
+        )}
         <Field label="タグ" htmlFor="field-tags" optional hint="強みやスキルをタグで残すと、職務経歴書や面接準備で探しやすくなります">
           <TagInput id="field-tags" value={values.tags} onChange={(t) => set('tags', t)} />
         </Field>

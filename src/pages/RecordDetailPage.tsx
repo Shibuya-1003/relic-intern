@@ -11,6 +11,7 @@ import { CategoryBadge, CategoryIcon } from '../components/ui/CategoryBadge';
 import { Button, buttonClass } from '../components/ui/Button';
 import { ConfirmDialog } from '../components/ui/Modal';
 import { NotFoundPage } from './NotFoundPage';
+import { RatingDisplay } from '../components/ui/Rating';
 
 export function RecordDetailPage() {
   const { id } = useParams();
@@ -96,6 +97,23 @@ export function RecordDetailPage() {
           <div className="border-b border-slate-100 p-5 sm:p-6">
             <h2 className="text-xs text-slate-400">{f.description.label}</h2>
             <p className="mt-2 whitespace-pre-wrap leading-relaxed text-slate-700">{record.description}</p>
+          </div>
+        )}
+
+        {f.ratings && (record.difficulty || record.joy) && (
+          <div className="grid gap-4 border-b border-slate-100 p-5 sm:grid-cols-2 sm:p-6">
+            {record.difficulty && (
+              <div>
+                <h2 className="mb-1.5 text-xs text-slate-400">苦労度</h2>
+                <RatingDisplay kind="difficulty" value={record.difficulty} />
+              </div>
+            )}
+            {record.joy && (
+              <div>
+                <h2 className="mb-1.5 text-xs text-slate-400">うれしかった度</h2>
+                <RatingDisplay kind="joy" value={record.joy} />
+              </div>
+            )}
           </div>
         )}
 

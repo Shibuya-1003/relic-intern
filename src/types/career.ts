@@ -11,6 +11,8 @@ export type CareerCategory = (typeof CATEGORIES)[number];
 /** 'YYYY-MM' 形式の年月文字列 */
 export type YearMonth = string;
 
+export type Rating = 1 | 2 | 3 | 4 | 5;
+
 export interface CareerRecord {
   id: string;
   /** Supabase 連携時に auth.users.id を入れる。ローカルでは null */
@@ -32,6 +34,10 @@ export interface CareerRecord {
   employment_type: string | null;
   /** 点数・級（資格のみ） */
   score: string | null;
+  /** 苦労度 1(低)〜5(高)。資格・活動実績のみ、任意 */
+  difficulty: Rating | null;
+  /** うれしかった度 1(低)〜5(高)。資格・活動実績のみ、任意 */
+  joy: Rating | null;
   /** 詳細・メモ・成果など自由記述 */
   description: string;
   tags: string[];

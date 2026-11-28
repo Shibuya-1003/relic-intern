@@ -21,6 +21,8 @@ create table if not exists public.career_records (
   status          text,
   employment_type text,
   score           text,
+  difficulty      smallint check (difficulty between 1 and 5),  -- 苦労度（資格・活動実績）
+  joy             smallint check (joy between 1 and 5),         -- うれしかった度（資格・活動実績）
   description     text not null default '',
   tags            text[] not null default '{}',
   show_on_resume  boolean not null default true,

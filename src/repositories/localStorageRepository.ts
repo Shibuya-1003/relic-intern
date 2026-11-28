@@ -1,6 +1,12 @@
 import type { CareerRecord, CareerRecordInput, Profile } from '../types/career';
 import { createSampleProfile, createSampleRecords } from '../data/sampleData';
 import type { CareerRepository, ProfileRepository } from './types';
+import { normalizeRating } from '../lib/ratings';
+
+/** 旧バージョンで保存されたデータに不足カラムを補完 */
+function normalize(r: CareerRecord): CareerRecord {
+  return { ...r, difficulty: normalizeRating(r.difficulty), joy: normalizeRating(r.joy) };
+}
 
 const RECORDS_KEY = 'rireki-show:v1:records';
 const PROFILE_KEY = 'rireki-show:v1:profile';
@@ -26,7 +32,7 @@ function write<T>(key: string, value: T) {
 export class LocalStorageCareerRepository implements CareerRepository {
   private load(): CareerRecord[] {
     const stored = read<CareerRecord[]>(RECORDS_KEY);
-    if (stored) return stored;
+    if (stored) return stored.map(normalize);
     // 初回起動時はサンプルデータを投入
     const sample = createSampleRecords();
     write(RECORDS_KEY, sample);

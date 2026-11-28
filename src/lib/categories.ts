@@ -20,6 +20,8 @@ export interface CategoryConfig {
     status: { label: string; options: string[] } | null;
     employmentType: { label: string; options: string[] } | null;
     score: { label: string; placeholder: string } | null;
+    /** 苦労度・うれしかった度の評価を入力できるか */
+    ratings: boolean;
     description: { label: string; placeholder: string };
   };
   defaultShowOnResume: boolean;
@@ -44,6 +46,7 @@ export const CATEGORY_CONFIG: Record<CareerCategory, CategoryConfig> = {
       status: { label: '卒業区分', options: ['卒業', '卒業見込み', '修了', '修了見込み', '中途退学'] },
       employmentType: null,
       score: null,
+      ratings: false,
       description: { label: '学んだこと・研究テーマ', placeholder: '例）ゼミでは地域マーケティングを研究…' },
     },
     defaultShowOnResume: true,
@@ -72,6 +75,7 @@ export const CATEGORY_CONFIG: Record<CareerCategory, CategoryConfig> = {
         options: ['正社員', '契約社員', '派遣社員', 'アルバイト・パート', 'インターン', '業務委託'],
       },
       score: null,
+      ratings: false,
       description: { label: '業務内容・実績', placeholder: '例）新規顧客開拓を担当し、売上目標120%達成…' },
     },
     defaultShowOnResume: true,
@@ -94,6 +98,7 @@ export const CATEGORY_CONFIG: Record<CareerCategory, CategoryConfig> = {
       status: { label: '区分', options: ['取得', '合格', '登録', '修了'] },
       employmentType: null,
       score: { label: 'スコア・級', placeholder: '例）785点' },
+      ratings: true,
       description: { label: 'メモ', placeholder: '例）勉強期間3ヶ月。次は1級に挑戦…' },
     },
     defaultShowOnResume: true,
@@ -116,6 +121,7 @@ export const CATEGORY_CONFIG: Record<CareerCategory, CategoryConfig> = {
       status: null,
       employmentType: null,
       score: null,
+      ratings: true,
       description: {
         label: '活動内容・成果・ふりかえり',
         placeholder: '例）何をしたか／工夫したこと／得られた成果や学び…',
@@ -139,6 +145,8 @@ export function createEmptyInput(category: CareerCategory): CareerRecordInput {
     status: config.fields.status?.options[0] ?? null,
     employment_type: config.fields.employmentType?.options[0] ?? null,
     score: null,
+    difficulty: null,
+    joy: null,
     description: '',
     tags: [],
     show_on_resume: config.defaultShowOnResume,
