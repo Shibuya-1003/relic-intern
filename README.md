@@ -12,6 +12,18 @@ npm run build    # 型チェック + 本番ビルド
 初回起動時はサンプルデータ（社会人3年目「山田 さくら」さん）が自動で読み込まれます。
 データはブラウザの localStorage に保存され、「設定」からサンプルへのリセット・全削除・JSONエクスポートができます。
 
+## スクリーンショット
+
+| ホーム | 履歴書アシスト |
+| --- | --- |
+| ![ホーム](docs/screenshots/pc-home.png) | ![履歴書アシスト](docs/screenshots/pc-resume.png) |
+| 経歴一覧 | 登録フォーム |
+| ![経歴一覧](docs/screenshots/pc-records.png) | ![登録フォーム](docs/screenshots/pc-form.png) |
+
+| スマホ：ホーム | スマホ：経歴一覧 |
+| --- | --- |
+| <img src="docs/screenshots/sp-home.png" width="280"> | <img src="docs/screenshots/sp-records.png" width="280"> |
+
 ## 技術スタック
 
 | 領域 | 採用技術 | 理由 |
