@@ -1,13 +1,17 @@
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
-import { Home, List, FileText, Settings, Plus } from 'lucide-react';
+import { Home, List, FileText, Settings, Plus, ChartScatter } from 'lucide-react';
 import { useEffect } from 'react';
 
 const NAV = [
   { to: '/', label: 'ホーム', icon: Home, end: true },
   { to: '/records', label: '経歴一覧', icon: List, end: false },
+  { to: '/reflection', label: 'ふりかえり', icon: ChartScatter, end: false },
   { to: '/resume', label: '履歴書アシスト', icon: FileText, end: false },
   { to: '/settings', label: '設定', icon: Settings, end: false },
 ];
+
+/** スマホのボトムナビ（中央に追加ボタン）。設定はヘッダー右上へ */
+const MOBILE_NAV = NAV.filter((n) => n.to !== '/settings');
 
 function Logo() {
   return (
@@ -68,6 +72,13 @@ export function AppLayout() {
       {/* Mobile header */}
       <header className="sticky top-0 z-30 flex h-14 items-center border-b border-slate-200 bg-white/90 px-4 backdrop-blur md:hidden print:hidden">
         <Logo />
+        <NavLink
+          to="/settings"
+          aria-label="設定"
+          className={({ isActive }) => `ml-auto rounded-xl p-2 ${isActive ? 'bg-brand-50 text-brand-600' : 'text-slate-500 hover:bg-slate-100'}`}
+        >
+          <Settings className="h-5 w-5" />
+        </NavLink>
       </header>
 
       <main className="px-4 pb-28 pt-6 sm:px-6 md:ml-64 md:px-10 md:pb-12 md:pt-10 print:m-0 print:p-0">
@@ -79,7 +90,7 @@ export function AppLayout() {
       {/* Mobile bottom nav */}
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden print:hidden">
         <div className="grid grid-cols-5">
-          {NAV.slice(0, 2).map((item) => (
+          {MOBILE_NAV.slice(0, 2).map((item) => (
             <MobileNavItem key={item.to} {...item} />
           ))}
           <div className="flex items-center justify-center">
@@ -91,7 +102,7 @@ export function AppLayout() {
               <Plus className="h-7 w-7" />
             </Link>
           </div>
-          {NAV.slice(2).map((item) => (
+          {MOBILE_NAV.slice(2).map((item) => (
             <MobileNavItem key={item.to} {...item} />
           ))}
         </div>

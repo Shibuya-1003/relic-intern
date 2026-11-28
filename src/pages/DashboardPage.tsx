@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, FileText, AlertCircle, Plus, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, FileText, AlertCircle, Plus, Sparkles, CheckCircle2, ChartScatter } from 'lucide-react';
+import { summarize } from '../lib/reflection';
+import { RatingDisplay } from '../components/ui/Rating';
 import { useCareer } from '../context/CareerContext';
 import { CATEGORY_LIST } from '../lib/categories';
 import { calcAge, durationLabel } from '../lib/date';
@@ -11,6 +13,8 @@ import { buttonClass } from '../components/ui/Button';
 export function DashboardPage() {
   const { records, profile } = useCareer();
   const warnings = findWarnings(records);
+  const reflection = summarize(records);
+  const topRewarding = reflection.rewarding[0];
   const currentWork = records.find((r) => r.category === 'work' && r.is_current);
   const age = calcAge(profile?.birth_date ?? null);
   const recentActivities = [...records]
@@ -115,6 +119,34 @@ export function DashboardPage() {
                 ))}
               </ul>
             )}
+          </section>
+
+          {/* ふりかえり */}
+          <section className="card p-5 sm:p-6">
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="flex items-center gap-1.5 font-bold text-slate-900">
+                <ChartScatter className="h-4 w-4 text-brand-600" />
+                ふりかえり
+              </h2>
+              <Link to="/reflection" className="text-sm font-medium text-brand-600 hover:underline">
+                マップを見る
+              </Link>
+            </div>
+            {topRewarding ? (
+              <Link to={`/records/${topRewarding.id}`} className="block rounded-xl bg-brand-50 p-3 transition hover:bg-brand-100">
+                <div className="text-xs font-medium text-brand-800">いちばんの「やりがい体験」</div>
+                <div className="mt-0.5 font-bold text-slate-900">{topRewarding.title}</div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  <RatingDisplay kind="difficulty" value={topRewarding.difficulty} compact />
+                  <RatingDisplay kind="joy" value={topRewarding.joy} compact />
+                </div>
+              </Link>
+            ) : (
+              <p className="text-sm text-slate-500">資格や活動に「苦労度」「うれしかった度」を付けると、ここに自分の“やりがい体験”が表示されます。</p>
+            )}
+            <p className="mt-3 text-xs text-slate-500">
+              評価済み {reflection.rated.length} / {reflection.ratable.length}件
+            </p>
           </section>
 
           {/* キャリアジャーナル */}

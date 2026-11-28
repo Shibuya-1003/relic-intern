@@ -7,6 +7,7 @@ import { RecordsPage } from './pages/RecordsPage';
 import { RecordFormPage } from './pages/RecordFormPage';
 import { RecordDetailPage } from './pages/RecordDetailPage';
 import { ResumePage } from './pages/ResumePage';
+import { ReflectionPage } from './pages/ReflectionPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -22,6 +23,7 @@ export default function App() {
               <Route path="records/new" element={<RecordFormPage />} />
               <Route path="records/:id" element={<RecordDetailPage />} />
               <Route path="records/:id/edit" element={<RecordFormPage />} />
+              <Route path="reflection" element={<ReflectionPage />} />
               <Route path="resume" element={<ResumePage />} />
               <Route path="settings" element={<SettingsPage />} />
               <Route path="*" element={<NotFoundPage />} />
